@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://zezoshazly1-tech.github.io/gallery/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/animals/bird.jpg</image:loc>
+      <image:title>عصفور</image:title>
+      <image:caption>Bird</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/animals/cat.jpg</image:loc>
+      <image:title>قطة</image:title>
+      <image:caption>Cat</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/art/circles.jpg</image:loc>
+      <image:title>دوائر</image:title>
+      <image:caption>Circles</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/art/lines.jpg</image:loc>
+      <image:title>خطوط</image:title>
+      <image:caption>Lines</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/city/night-street.jpg</image:loc>
+      <image:title>شارع بالليل</image:title>
+      <image:caption>Night Street</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/city/skyline.jpg</image:loc>
+      <image:title>أبراج المدينة</image:title>
+      <image:caption>City Skyline</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/nature/forest.jpg</image:loc>
+      <image:title>غابة</image:title>
+      <image:caption>Forest</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/nature/mountains.jpg</image:loc>
+      <image:title>جبال</image:title>
+      <image:caption>Mountains</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/nature/sunrise.jpg</image:loc>
+      <image:title>شروق الشمس</image:title>
+      <image:caption>Sunrise</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/sea/beach.jpg</image:loc>
+      <image:title>شاطئ</image:title>
+      <image:caption>Beach</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://zezoshazly1-tech.github.io/gallery/images/sea/waves.jpg</image:loc>
+      <image:title>أمواج</image:title>
+      <image:caption>Waves</image:caption>
+    </image:image>
+  </url>
+</urlset>

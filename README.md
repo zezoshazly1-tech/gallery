@@ -143,7 +143,19 @@ python3 -m http.server 8000
   GitHub Pages، فالحماية بتمنع الحفظ السهل بالكليك اليمين/الضغط الطويل، لكنها مش بتمنع الوصول
   للصورة نفسها ولا السكرين شوت.
 
-## ٧) ملاحظات
+## ٧) الظهور في جوجل (SEO)
+
+- `build.py` بيولّد بلوك SEO جوه `index.html` (بين `<!-- build:seo -->` و`<!-- /build:seo -->`):
+  `<title>`، meta description، robots (index,follow)، canonical، Open Graph، Twitter card،
+  و JSON-LD من نوع `ImageGallery` فيه كل صورة.
+- `build.py` كمان بيكتب `sitemap.xml` (الصفحة + كل الصور) و`robots.txt` (بيسمح بالزحف
+  وبيشاور على الـsitemap). **متعملهمش بإيدك** — بيتولّدوا مع كل build.
+- اسم الموقع في الـtitle والـOG بيتقرا من `js/config.js`، فتغيير الاسم هناك + `python3 build.py`
+  بيحدّث الصفحة والـSEO مع بعض.
+- بعد النشر: ابعتها لـGoogle Search Console (Sitemaps → `sitemap.xml`).
+- الصفحة مش `noindex`؛ GitHub Pages بيخدم الملفات زي ما هي.
+
+## ٨) ملاحظات
 
 - الصور الحالية (11 صورة) تجريبية، مولّدة بأشكال هندسية بسيطة بسكريبت
   `tools/make_samples.py` — **مفيش أي صورة من الإنترنت**. امسحها وابدأ بصورك.

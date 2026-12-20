@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zezoshazly1-tech.github.io/gallery/sitemap.xml

@@ -34,6 +34,7 @@ ROBOTS = ROOT / "robots.txt"
 SEO_START = "<!-- build:seo -->"
 SEO_END = "<!-- /build:seo -->"
 TAGLINE = "معرض صور"
+GOOGLE_VERIFICATION = "HZSklAXqhjJNEo8VsmeXu2qS2qd06XKvVk9d13GHMxM"
 DESCRIPTION = "معرض صور: تصنيفات، بحث، وعرض بالحجم الكامل."
 THUMB_MAX = 600
 THUMB_QUALITY = 78
@@ -68,7 +69,7 @@ def read_site_name():
             return m.group(1).strip()
     except Exception:  # noqa: BLE001
         pass
-    return "Lumora"
+    return "Coosy"
 
 
 def seo_block(site_name, images):
@@ -99,6 +100,7 @@ def seo_block(site_name, images):
     }
     e = html.escape
     return f"""{SEO_START}
+<meta name="google-site-verification" content="{GOOGLE_VERIFICATION}">
 <title>{e(title)}</title>
 <meta name="description" content="{e(DESCRIPTION)}">
 <meta name="robots" content="index,follow,max-image-preview:large">

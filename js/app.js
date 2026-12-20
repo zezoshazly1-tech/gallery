@@ -44,8 +44,7 @@
 
   const el = {};
   ['siteTitle','search','searchLabel','categories','status','grid','empty','langToggle',
-   'footerText','tagline','lightbox','lbImage','lbCaption','lbPrev','lbNext','lbClose',
-   'lbWatermark']
+   'footerText','tagline','lightbox','lbImage','lbCaption','lbPrev','lbNext','lbClose']
     .forEach(id => { el[id] = document.getElementById(id); });
 
   const t = key => STR[state.lang][key];
@@ -63,9 +62,6 @@
   }
   const catLabel = id => { const c = catOf(id); return isRTL() ? c.ar : c.en; };
   const imgName = img => (isRTL() ? img.name_ar : img.name_en) || img.file;
-
-  // نص العلامة المائية اللي بتظهر على كل صورة (اسم الموقع + ©)
-  const watermarkText = () => `${(window.SITE && window.SITE.name) || 'Gallery'} ©`;
 
   /* ---------------- language ---------------- */
   function applyLang() {
@@ -89,7 +85,6 @@
     el.footerText.textContent = t('footer');
     el.empty.textContent = t('empty');
     el.lbClose.setAttribute('aria-label', t('close'));
-    el.lbWatermark.textContent = watermarkText();
     el.lbPrev.setAttribute('aria-label', t('prev'));
     el.lbNext.setAttribute('aria-label', t('next'));
     // أسهم اتجاهية: في RTL "التالي" على الشمال
@@ -164,12 +159,6 @@
       shield.className = 'img-shield';
       shield.setAttribute('aria-hidden', 'true');
       btn.appendChild(shield);
-
-      const mark = document.createElement('span');
-      mark.className = 'watermark';
-      mark.setAttribute('aria-hidden', 'true');
-      mark.textContent = watermarkText();
-      btn.appendChild(mark);
 
       const cap = document.createElement('figcaption');
       const name = document.createElement('span');

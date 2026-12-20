@@ -107,12 +107,6 @@ img{
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
 }
 .thumb .img-shield{cursor:zoom-in}
-.watermark{
-  position:absolute;inset-block-end:6px;inset-inline-end:8px;z-index:3;
-  font-size:10px;letter-spacing:.3px;color:rgba(255,255,255,.6);
-  text-shadow:0 1px 3px rgba(0,0,0,.7);
-  pointer-events:none;user-select:none;-webkit-user-select:none;
-}
 .card figcaption{
   display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px;
 }
@@ -142,7 +136,7 @@ img{
 .lb-figure figcaption{color:#c9d2e0;font-size:14px;text-align:center}
 .lb-media{position:relative;display:inline-flex;max-width:100%;line-height:0}
 .lb-media .img-shield{cursor:default}
-.lb-media .watermark{font-size:13px;inset-block-end:12px;inset-inline-end:14px;color:rgba(255,255,255,.65)}
+
 .lb-btn{
   z-index:5;font:inherit;cursor:pointer;color:#fff;background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.14);border-radius:50%;

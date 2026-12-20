@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery</title>
+<meta name="description" content="معرض صور ستاتيك بالتصنيفات والبحث والعرض بالحجم الكامل.">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🖼️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <span class="brand-text">
+        <h1 id="siteTitle">Gallery</h1>
+        <span id="tagline" class="tagline">معرض صور</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <button id="langToggle" class="btn ghost" type="button">English</button>
+    </div>
+  </div>
+  <div class="filters">
+    <label class="search-wrap">
+      <span class="sr-only" id="searchLabel">بحث</span>
+      <input id="search" type="search" autocomplete="off" spellcheck="false">
+    </label>
+    <nav id="categories" class="chips" aria-label="التصنيفات"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="status" class="status" aria-live="polite"></p>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden></p>
+</main>
+
+<footer class="footer">
+  <p id="footerText"></p>
+</footer>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+  <button id="lbClose" class="lb-btn lb-close" type="button" aria-label="إغلاق">✕</button>
+  <button id="lbPrev" class="lb-btn lb-side lb-prev" type="button" aria-label="السابق">›</button>
+  <figure class="lb-figure">
+    <img id="lbImage" alt="">
+    <figcaption id="lbCaption"></figcaption>
+  </figure>
+  <button id="lbNext" class="lb-btn lb-side lb-next" type="button" aria-label="التالي">‹</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "nature/sunrise.jpg": { "ar": "شروق الشمس", "en": "Sunrise" },
+  "nature/mountains.jpg": { "ar": "جبال", "en": "Mountains" },
+  "nature/forest.jpg": { "ar": "غابة", "en": "Forest" },
+  "city/night-street.jpg": { "ar": "شارع بالليل", "en": "Night Street" },
+  "city/skyline.jpg": { "ar": "أبراج المدينة", "en": "City Skyline" },
+  "sea/beach.jpg": { "ar": "شاطئ", "en": "Beach" },
+  "sea/waves.jpg": { "ar": "أمواج", "en": "Waves" },
+  "animals/cat.jpg": { "ar": "قطة", "en": "Cat" },
+  "animals/bird.jpg": { "ar": "عصفور", "en": "Bird" },
+  "art/circles.jpg": { "ar": "دوائر", "en": "Circles" },
+  "art/lines.jpg": { "ar": "خطوط", "en": "Lines" }
+}

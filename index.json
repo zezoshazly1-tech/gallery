@@ -1,0 +1,136 @@
+{
+  "generated": "2026-12-20T02:54:42+00:00",
+  "categories": [
+    {
+      "id": "nature",
+      "ar": "طبيعة",
+      "en": "Nature",
+      "count": 3
+    },
+    {
+      "id": "city",
+      "ar": "مدينة",
+      "en": "City",
+      "count": 2
+    },
+    {
+      "id": "sea",
+      "ar": "بحر",
+      "en": "Sea",
+      "count": 2
+    },
+    {
+      "id": "animals",
+      "ar": "حيوانات",
+      "en": "Animals",
+      "count": 2
+    },
+    {
+      "id": "art",
+      "ar": "فن",
+      "en": "Art",
+      "count": 2
+    }
+  ],
+  "images": [
+    {
+      "file": "animals/bird.jpg",
+      "thumb": "animals/thumbs/bird.jpg",
+      "name_ar": "عصفور",
+      "name_en": "Bird",
+      "category": "animals",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "animals/cat.jpg",
+      "thumb": "animals/thumbs/cat.jpg",
+      "name_ar": "قطة",
+      "name_en": "Cat",
+      "category": "animals",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "art/circles.jpg",
+      "thumb": "art/thumbs/circles.jpg",
+      "name_ar": "دوائر",
+      "name_en": "Circles",
+      "category": "art",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "art/lines.jpg",
+      "thumb": "art/thumbs/lines.jpg",
+      "name_ar": "خطوط",
+      "name_en": "Lines",
+      "category": "art",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "city/night-street.jpg",
+      "thumb": "city/thumbs/night-street.jpg",
+      "name_ar": "شارع بالليل",
+      "name_en": "Night Street",
+      "category": "city",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "city/skyline.jpg",
+      "thumb": "city/thumbs/skyline.jpg",
+      "name_ar": "أبراج المدينة",
+      "name_en": "City Skyline",
+      "category": "city",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "nature/forest.jpg",
+      "thumb": "nature/thumbs/forest.jpg",
+      "name_ar": "غابة",
+      "name_en": "Forest",
+      "category": "nature",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "nature/mountains.jpg",
+      "thumb": "nature/thumbs/mountains.jpg",
+      "name_ar": "جبال",
+      "name_en": "Mountains",
+      "category": "nature",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "nature/sunrise.jpg",
+      "thumb": "nature/thumbs/sunrise.jpg",
+      "name_ar": "شروق الشمس",
+      "name_en": "Sunrise",
+      "category": "nature",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "sea/beach.jpg",
+      "thumb": "sea/thumbs/beach.jpg",
+      "name_ar": "شاطئ",
+      "name_en": "Beach",
+      "category": "sea",
+      "w": 1600,
+      "h": 1067
+    },
+    {
+      "file": "sea/waves.jpg",
+      "thumb": "sea/thumbs/waves.jpg",
+      "name_ar": "أمواج",
+      "name_en": "Waves",
+      "category": "sea",
+      "w": 1600,
+      "h": 1067
+    }
+  ]
+}

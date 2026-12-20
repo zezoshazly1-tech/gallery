@@ -68,7 +68,7 @@ def read_site_name():
             return m.group(1).strip()
     except Exception:  # noqa: BLE001
         pass
-    return "Coosy"
+    return "Lumora"
 
 
 def seo_block(site_name, images):

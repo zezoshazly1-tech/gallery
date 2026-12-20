@@ -7,7 +7,7 @@
 <meta name="description" content="معرض صور ستاتيك بالتصنيفات والبحث والعرض بالحجم الكامل.">
 <meta name="theme-color" content="#0f1115">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🖼️</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <header class="topbar">
@@ -46,17 +46,17 @@
   <button id="lbClose" class="lb-btn lb-close" type="button" aria-label="إغلاق">✕</button>
   <button id="lbPrev" class="lb-btn lb-side lb-prev" type="button" aria-label="السابق">›</button>
   <figure class="lb-figure">
-    <img id="lbImage" alt="">
+    <div class="lb-media">
+      <img id="lbImage" alt="">
+      <span class="img-shield" aria-hidden="true"></span>
+      <span id="lbWatermark" class="watermark" aria-hidden="true">Gallery ©</span>
+    </div>
     <figcaption id="lbCaption"></figcaption>
-    <a id="lbDownload" class="lb-download" href="#" download>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span id="lbDownloadLabel">تحميل</span>
-    </a>
   </figure>
   <button id="lbNext" class="lb-btn lb-side lb-next" type="button" aria-label="التالي">‹</button>
 </div>
 
-<script src="js/config.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>

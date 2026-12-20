@@ -15,7 +15,6 @@
       error: 'مش قادر يقرا index.json. شغّل python3 build.py وبعدين افتح الصفحة من سيرفر محلي.',
       count: (n, total) => (n === total ? `${n} صورة` : `${n} من ${total} صورة`),
       prev: 'السابق', next: 'التالي', close: 'إغلاق',
-      download: 'تحميل الصورة', downloadShort: 'تحميل'
     },
     en: {
       siteTitle: 'Gallery',
@@ -29,7 +28,6 @@
       error: 'Could not read index.json. Run python3 build.py, then open the page from a local server.',
       count: (n, total) => (n === total ? `${n} photo${n === 1 ? '' : 's'}` : `${n} of ${total} photos`),
       prev: 'Previous', next: 'Next', close: 'Close',
-      download: 'Download image', downloadShort: 'Download'
     }
   };
 
@@ -47,7 +45,7 @@
   const el = {};
   ['siteTitle','search','searchLabel','categories','status','grid','empty','langToggle',
    'footerText','tagline','lightbox','lbImage','lbCaption','lbPrev','lbNext','lbClose',
-   'lbDownload','lbDownloadLabel']
+   'lbWatermark']
     .forEach(id => { el[id] = document.getElementById(id); });
 
   const t = key => STR[state.lang][key];
@@ -66,14 +64,8 @@
   const catLabel = id => { const c = catOf(id); return isRTL() ? c.ar : c.en; };
   const imgName = img => (isRTL() ? img.name_ar : img.name_en) || img.file;
 
-  // اسم الملف عند التحميل = اسم الصورة زي ما هو ظاهر
-  function downloadName(img) {
-    const raw = imgName(img) || '';
-    const clean = raw.replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim();
-    return (clean || 'image') + '.jpg';
-  }
-
-  const DL_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // نص العلامة المائية اللي بتظهر على كل صورة (اسم الموقع + ©)
+  const watermarkText = () => `${(window.SITE && window.SITE.name) || 'Gallery'} ©`;
 
   /* ---------------- language ---------------- */
   function applyLang() {
@@ -97,9 +89,7 @@
     el.footerText.textContent = t('footer');
     el.empty.textContent = t('empty');
     el.lbClose.setAttribute('aria-label', t('close'));
-    el.lbDownloadLabel.textContent = t('downloadShort');
-    el.lbDownload.setAttribute('aria-label', t('download'));
-    el.lbDownload.setAttribute('title', t('download'));
+    el.lbWatermark.textContent = watermarkText();
     el.lbPrev.setAttribute('aria-label', t('prev'));
     el.lbNext.setAttribute('aria-label', t('next'));
     // أسهم اتجاهية: في RTL "التالي" على الشمال
@@ -166,8 +156,20 @@
       image.decoding = 'async';
       image.width = img.w;
       image.height = img.h;
+      image.draggable = false;
       image.addEventListener('load', () => image.classList.add('loaded'), { once: true });
       btn.appendChild(image);
+
+      const shield = document.createElement('span');
+      shield.className = 'img-shield';
+      shield.setAttribute('aria-hidden', 'true');
+      btn.appendChild(shield);
+
+      const mark = document.createElement('span');
+      mark.className = 'watermark';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = watermarkText();
+      btn.appendChild(mark);
 
       const cap = document.createElement('figcaption');
       const name = document.createElement('span');
@@ -178,16 +180,7 @@
       cat.textContent = catLabel(img.category);
       cap.append(name, cat);
 
-      const dl = document.createElement('a');
-      dl.className = 'card-dl';
-      dl.href = img.file;
-      dl.download = downloadName(img);
-      dl.setAttribute('aria-label', t('download'));
-      dl.setAttribute('title', t('download'));
-      dl.innerHTML = DL_ICON;
-      dl.addEventListener('click', e => e.stopPropagation());
-
-      card.append(btn, dl, cap);
+      card.append(btn, cap);
       frag.appendChild(card);
     });
 
@@ -219,8 +212,6 @@
     el.lbImage.src = img.src || img.file;
     el.lbImage.alt = imgName(img);
     el.lbCaption.textContent = `${imgName(img)} · ${catLabel(img.category)} · ${i + 1}/${state.visible.length}`;
-    el.lbDownload.href = img.file;
-    el.lbDownload.download = downloadName(img);
     if (animate) {
       el.lbImage.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
     }
@@ -286,6 +277,39 @@
     dx < 0 ? next() : prev();
   }, { passive: true });
 
+  /* ---------------- حماية الصور (أفضل جهد ممكن في المتصفح) ---------------- */
+  function installImageGuards() {
+    // كليك يمين على أي صورة أو جوه المعرض/التكبير
+    document.addEventListener('contextmenu', e => {
+      if (e.target.closest('.card') || e.target.closest('#lightbox') || e.target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    }, { capture: true });
+
+    // سحب الصورة (drag & drop)
+    document.addEventListener('dragstart', e => {
+      if (e.target.tagName === 'IMG' || e.target.closest('.card') || e.target.closest('#lightbox')) {
+        e.preventDefault();
+      }
+    }, { capture: true });
+
+    // تحديد النص على الصور
+    document.addEventListener('selectstart', e => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+
+    // اختصارات الحفظ/السورس/الطباعة/أدوات المطوّر
+    document.addEventListener('keydown', e => {
+      const key = (e.key || '').toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+      if (e.key === 'F12') { e.preventDefault(); return; }
+      if (mod && !e.altKey && (key === 's' || key === 'u' || key === 'p')) {
+        // مش بنلمس أي زرار كتابة: الحروف العادية والمسافة والـBackspace مش متأثرة
+        e.preventDefault();
+      }
+    }, { capture: true });
+  }
+
   /* ---------------- boot ---------------- */
   // البحث جاهز على طول: فوكس تلقائي على الكمبيوتر بس
   // (على الموبايل بنسيبها ظاهرة من غير فوكس عشان الكيبورد ميفتحش لوحده)
@@ -298,6 +322,7 @@
   }
 
   function boot() {
+    installImageGuards();
     applyLang();
     focusSearchIfDesktop();
     el.status.textContent = t('loading');

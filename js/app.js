@@ -261,8 +261,19 @@
   }, { passive: true });
 
   /* ---------------- boot ---------------- */
+  // البحث جاهز على طول: فوكس تلقائي على الكمبيوتر بس
+  // (على الموبايل بنسيبها ظاهرة من غير فوكس عشان الكيبورد ميفتحش لوحده)
+  function focusSearchIfDesktop() {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const wideEnough = window.matchMedia('(min-width: 820px)').matches;
+    if (!finePointer || !wideEnough) return;
+    if (document.activeElement === el.search) return;
+    try { el.search.focus({ preventScroll: true }); } catch (e) { el.search.focus(); }
+  }
+
   function boot() {
     applyLang();
+    focusSearchIfDesktop();
     el.status.textContent = t('loading');
     fetch('index.json', { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -277,6 +288,8 @@
         el.status.textContent = t('error');
         el.grid.innerHTML = '';
       });
+
+    window.addEventListener('load', focusSearchIfDesktop, { once: true });
   }
 
   boot();

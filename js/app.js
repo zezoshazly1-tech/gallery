@@ -192,7 +192,7 @@
     const img = state.visible[i];
     if (!img) return;
     state.lbIndex = i;
-    el.lbImage.src = img.src || ('images/' + img.file);
+    el.lbImage.src = img.src || img.file;
     el.lbImage.alt = imgName(img);
     el.lbCaption.textContent = `${imgName(img)} · ${catLabel(img.category)} · ${i + 1}/${state.visible.length}`;
     if (animate) {

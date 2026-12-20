@@ -77,8 +77,9 @@ def main():
         used_cats.append(cat)
 
         for src in files:
-            rel = f"{cat}/{src.name}"
-            thumb_rel = f"{cat}/{THUMB_DIR}/{src.stem}.jpg"
+            rel = f"{cat}/{src.name}"                      # مفتاح captions.json
+            file_rel = f"images/{rel}"                      # المسار من جذر الموقع
+            thumb_rel = f"images/{cat}/{THUMB_DIR}/{src.stem}.jpg"
             thumb_path = thumbs_dir / f"{src.stem}.jpg"
 
             try:
@@ -93,10 +94,10 @@ def main():
                 print(f"تحذير: مش قادر أعمل نسخة مصغرة لـ {rel}: {exc}")
                 continue
 
-            previous = old_images.get(rel, {})
+            previous = old_images.get(file_rel) or old_images.get(rel) or {}
             caption = captions.get(rel, {})
             images.append({
-                "file": rel,
+                "file": file_rel,
                 "thumb": thumb_rel,
                 "name_ar": caption.get("ar") or previous.get("name_ar") or pretty_name(src.stem),
                 "name_en": caption.get("en") or previous.get("name_en") or pretty_name(src.stem),

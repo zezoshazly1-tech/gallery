@@ -4,10 +4,10 @@
    كلهم بيتغيروا معاه. (مفيش أي حاجة تانية محتاجة تتعدل)
    =========================================================== */
 window.SITE = {
-  name: 'Gallery',                                  // ← اسم الموقع
+  name: 'Coosy',                                  // ← اسم الموقع
   tagline: { ar: 'معرض صور', en: 'Photo gallery' },  // ← السطر اللي تحت الاسم
   description: {
-    ar: 'معرض صور ستاتيك: تصنيفات، بحث بالاسم أو التصنيف، وتكبير للصور بجودة عالية — عربي وإنجليزي.',
-    en: 'A static photo gallery with categories, search by name or category, and a full-size viewer.'
+    ar: 'معرض صور: تصنيفات، بحث، وعرض بالحجم الكامل.',
+    en: 'A photo gallery with categories, search and a full-size viewer.'
   }
 };

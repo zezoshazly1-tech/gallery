@@ -34,8 +34,7 @@ ROBOTS = ROOT / "robots.txt"
 SEO_START = "<!-- build:seo -->"
 SEO_END = "<!-- /build:seo -->"
 TAGLINE = "معرض صور"
-DESCRIPTION = ("معرض صور ستاتيك: تصنيفات، بحث بالاسم أو التصنيف، وتكبير للصور بجودة عالية "
-               "— عربي وإنجليزي.")
+DESCRIPTION = "معرض صور: تصنيفات، بحث، وعرض بالحجم الكامل."
 THUMB_MAX = 600
 THUMB_QUALITY = 78
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
@@ -69,7 +68,7 @@ def read_site_name():
             return m.group(1).strip()
     except Exception:  # noqa: BLE001
         pass
-    return "Gallery"
+    return "Coosy"
 
 
 def seo_block(site_name, images):

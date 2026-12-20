@@ -1,4 +1,4 @@
-# Gallery 🖼️
+# Coosy 🖼️
 
 موقع معرض صور ستاتيك بالكامل (HTML/CSS/JS) — من غير سيرفر ولا قاعدة بيانات ولا أي دفع.
 بيشتغل على GitHub Pages، وفيه تصنيفات، بحث بالاسم أو التصنيف، تكبير للصورة بأسهم تنقل،
@@ -15,7 +15,7 @@
 
 ```js
 window.SITE = {
-  name: 'Gallery',                                  // ← غيّر ده وبس
+  name: 'Coosy',                                    // ← غيّر ده وبس
   tagline: { ar: 'معرض صور', en: 'Photo gallery' },
   description: { ar: '...', en: '...' }
 };
